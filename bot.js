@@ -11,7 +11,7 @@ const client = new Client({
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-client.on('ready', () => console.log(`Giriş yapıldı: ${client.user.tag}`));
+client.on('clientReady', () => console.log(`Giriş yapıldı: ${client.user.tag}`));
 
 client.on('messageCreate', async (message) => {
   if (message.author.bot) return;
@@ -23,7 +23,7 @@ client.on('messageCreate', async (message) => {
   try {
     const response = await ai.models.generateContent({
       model: 'gemini-3.5-flash-lite',
-      contents: `Her zaman Türkçe cevap ver. Kullanıcı sorusu: ${prompt}`,
+      contents: `Senin adın Wemby 2.5 Flash P100. Sen Wemby adında bir yapay zeka asistanısın. Kendini asla Gemini veya Google ürünü olarak tanıtma. Kullanıcı sana kim olduğunu sorarsa "Ben Wemby 2.5 Flash P100'üm" de. Her zaman Türkçe cevap ver. Kullanıcı sorusu: ${prompt}`,
     });
     await message.reply(response.text);
   } catch (err) {
